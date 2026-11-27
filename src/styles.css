@@ -1,0 +1,21 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #1f2937;
+  background: url("https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=55722");
+}
+
+a {
+  color: #2e3883;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,54 @@
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 14px;
+  background-color: #ffffff;
+  border: 1px solid #333333;
+}
+
+.title {
+  flex: 1;
+}
+
+.deadline span {
+  display: inline-block;
+  background-color: #f59e0b;
+  color: #111827;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+}
+
+.actions button {
+  padding: 4px 10px;
+  border: 1px solid #9ca3af;
+  border-radius: 3px;
+  background-color: #f3f4f6;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background-color: #e5e7eb;
+}
