@@ -1,21 +1,401 @@
+:root {
+  --app-surface: light-dark(#ffffff, #1e1e24);
+}
+
 * {
   box-sizing: border-box;
 }
 
 html, body {
+  height: 100%;
+  background: light-dark(
+    url("https://placehold.co/100x100/F3F4F6/E5E7EB/png?text=55722"),
+    url("https://placehold.co/100x100/121216/23232B/png?text=55722")
+  );
+}
+
+body {
   margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: #1f2937;
-  background: url("https://placehold.co/100x100/FFFFFF/EFEFEF/png?text=55722");
+  font-family: Roboto, "Helvetica Neue", sans-serif;
 }
 
 a {
-  color: #2e3883;
+  color: var(--mat-sys-tertiary);
   text-decoration: none;
 }
 
 a:hover {
   text-decoration: underline;
+}
+
+.mat-mdc-button-base {
+  border-radius: 0 !important;
+  background-color: var(--app-surface) !important;
+  color: var(--mat-sys-on-surface) !important;
+  border: 1px solid var(--mat-sys-on-surface) !important;
+  box-shadow: 4px 4px 0px var(--mat-sys-on-surface) !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease !important;
+
+  --mat-button-filled-container-shape: 0px;
+  --mat-button-outlined-container-shape: 0px;
+  --mat-button-tonal-container-shape: 0px;
+  --mat-button-text-container-shape: 0px;
+  --mat-icon-button-container-shape: 0px;
+}
+
+.mat-mdc-button-base .mat-mdc-button-persistent-ripple::before {
+  content: "" !important;
+  display: block !important;
+  background-color: var(--mat-sys-tertiary) !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.mat-mdc-button-base:hover:not(:disabled) .mat-mdc-button-persistent-ripple::before {
+  opacity: 0.15 !important;
+}
+
+.mat-mdc-button-base:hover {
+  text-decoration: none !important;
+}
+
+.mat-mdc-button-base:active:not(:disabled) {
+  background-color: var(--mat-sys-tertiary) !important;
+  color: var(--mat-sys-on-tertiary) !important;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--mat-sys-on-surface) !important;
+}
+
+nav a.mat-mdc-button-base.active {
+  background-color: var(--mat-sys-tertiary) !important;
+  color: var(--mat-sys-on-tertiary) !important;
+}
+
+.mat-mdc-button-base:disabled {
+  background-color: color-mix(in srgb, var(--mat-sys-tertiary) 10%, var(--app-surface)) !important;
+  color: color-mix(in srgb, var(--mat-sys-tertiary) 35%, var(--app-surface)) !important;
+  border-color: var(--mat-sys-on-surface) !important;
+  box-shadow: 1px 1px 0px var(--mat-sys-on-surface) !important;
+  cursor: not-allowed !important;
+  opacity: 1 !important;
+}
+
+.mat-mdc-button-base:disabled .mdc-button__label,
+.mat-mdc-button-base:disabled .mat-icon {
+  color: color-mix(in srgb, var(--mat-sys-tertiary) 35%, var(--app-surface)) !important;
+}
+
+.mat-mdc-icon-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  width: 40px !important;
+  height: 40px !important;
+}
+
+.mat-mdc-icon-button .mat-icon {
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+.mat-mdc-icon-button .mat-mdc-button-persistent-ripple::before,
+.mat-mdc-icon-button .mat-mdc-focus-indicator {
+  border-radius: 0 !important;
+}
+
+.mat-mdc-checkbox {
+  --mdc-checkbox-state-layer-size: 40px;
+}
+
+.mat-mdc-checkbox .mdc-label:empty {
+  display: none !important;
+}
+
+.mat-mdc-checkbox .mdc-checkbox__background {
+  width: 24px !important;
+  height: 24px !important;
+  top: 8px !important;
+  left: 8px !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--mat-sys-on-surface) !important;
+  background-color: var(--app-surface) !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.mat-mdc-checkbox.mat-mdc-checkbox-checked .mdc-checkbox__background {
+  background-color: var(--mat-sys-tertiary) !important;
+  border-color: var(--mat-sys-on-surface) !important;
+}
+
+.mat-mdc-checkbox .mdc-checkbox__checkmark {
+  color: var(--mat-sys-on-tertiary) !important;
+  padding: 2px;
+}
+
+.mat-mdc-checkbox .mdc-checkbox__checkmark-path {
+  stroke: var(--mat-sys-on-tertiary) !important;
+}
+
+.mat-mdc-checkbox .mdc-checkbox__ripple,
+.mat-mdc-checkbox .mdc-checkbox__ripple::before,
+.mat-mdc-checkbox .mat-mdc-focus-indicator {
+  border-radius: 0 !important;
+}
+
+.mat-mdc-checkbox .mdc-checkbox__ripple::before {
+  background-color: var(--mat-sys-tertiary) !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.mat-mdc-checkbox:hover .mdc-checkbox__ripple::before {
+  opacity: 0.15 !important;
+}
+
+.mat-mdc-checkbox .mdc-label {
+  padding-left: 8px !important;
+  font-weight: 500;
+  color: var(--mat-sys-on-surface);
+  cursor: pointer;
+}
+
+mat-toolbar .mdc-evolution-chip-set__chips {
+  gap: 12px !important;
+  overflow: visible !important;
+}
+
+.mat-mdc-chip-option {
+  border-radius: 0 !important;
+  background-color: var(--app-surface) !important;
+  border: 1px solid var(--mat-sys-on-surface) !important;
+  box-shadow: 4px 4px 0px var(--mat-sys-on-surface) !important;
+  height: 36px !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.1s ease !important;
+}
+
+.mat-mdc-chip-option .mdc-evolution-chip__action::before {
+  border: none !important;
+}
+
+.mat-mdc-chip-option,
+.mat-mdc-chip-option .mdc-evolution-chip__cell,
+.mat-mdc-chip-option .mdc-evolution-chip__action,
+.mat-mdc-chip-option .mdc-evolution-chip__action::before,
+.mat-mdc-chip-option .mdc-evolution-chip__action::after,
+.mat-mdc-chip-option .mat-mdc-chip-focus-overlay,
+.mat-mdc-chip-option .mat-ripple-element {
+  border-radius: 0 !important;
+  --mat-chip-container-shape: 0px;
+  --mat-chip-outline-width: 0px;
+}
+
+a.mat-mdc-chip-option:hover {
+  text-decoration: none !important;
+}
+
+.mat-mdc-chip-option .mdc-evolution-chip__text-label {
+  color: var(--mat-sys-on-surface) !important;
+  font-weight: 500 !important;
+}
+
+.mat-mdc-chip-option .mat-mdc-chip-focus-overlay {
+  background-color: var(--mat-sys-tertiary) !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.mat-mdc-chip-option:hover .mat-mdc-chip-focus-overlay {
+  opacity: 0.18 !important;
+}
+
+.mat-mdc-chip-option.mat-mdc-chip-selected,
+.mat-mdc-chip-option.active {
+  background-color: var(--mat-sys-tertiary) !important;
+}
+
+.mat-mdc-chip-option.mat-mdc-chip-selected .mdc-evolution-chip__text-label,
+.mat-mdc-chip-option.active .mdc-evolution-chip__text-label {
+  color: var(--mat-sys-on-tertiary) !important;
+}
+
+.mat-mdc-chip-option.mat-mdc-chip-selected .mdc-evolution-chip__checkmark,
+.mat-mdc-chip-option.mat-mdc-chip-selected .mdc-evolution-chip__checkmark-path {
+  color: var(--mat-sys-on-tertiary) !important;
+  stroke: var(--mat-sys-on-tertiary) !important;
+}
+
+.mat-mdc-chip-option:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--mat-sys-on-surface) !important;
+}
+
+.mat-mdc-form-field {
+  --mdc-filled-text-field-container-shape: 0px;
+  --mdc-filled-text-field-container-color: var(--app-surface);
+  --mdc-filled-text-field-input-text-color: var(--mat-sys-on-surface);
+  --mdc-filled-text-field-label-text-color: var(--mat-sys-on-surface);
+  --mdc-filled-text-field-focus-active-indicator-color: var(--mat-sys-tertiary);
+  --mdc-filled-text-field-focus-label-text-color: var(--mat-sys-tertiary);
+  --mdc-filled-text-field-caret-color: var(--mat-sys-tertiary);
+}
+
+.mat-mdc-form-field .mat-mdc-text-field-wrapper {
+  background-color: var(--app-surface) !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--mat-sys-on-surface) !important;
+  box-shadow: 4px 4px 0px var(--mat-sys-on-surface) !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.mat-mdc-form-field .mdc-line-ripple {
+  display: none !important;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-focus-overlay {
+  background-color: var(--mat-sys-tertiary) !important;
+  opacity: 0 !important;
+  transition: opacity 0.2s ease !important;
+}
+
+.mat-mdc-form-field:hover:not(.mat-form-field-disabled) .mat-mdc-form-field-focus-overlay {
+  opacity: 0.06 !important;
+}
+
+.mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper {
+  border-color: var(--mat-sys-tertiary) !important;
+  box-shadow: 4px 4px 0px var(--mat-sys-tertiary) !important;
+}
+
+.mat-mdc-form-field.mat-focused .mdc-floating-label {
+  color: var(--mat-sys-tertiary) !important;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-subscript-wrapper {
+  padding-top: 6px !important;
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-hint {
+  color: var(--mat-sys-on-surface) !important;
+  opacity: 0.75;
+}
+
+mat-datepicker-toggle .mat-mdc-icon-button {
+  border: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+  margin-right: 4px !important;
+  color: var(--mat-sys-on-surface) !important;
+}
+
+mat-datepicker-toggle .mat-mdc-icon-button:active:not(:disabled) {
+  transform: none !important;
+  background-color: var(--mat-sys-tertiary) !important;
+  color: var(--mat-sys-on-tertiary) !important;
+}
+
+.mat-datepicker-content {
+  border-radius: 0 !important;
+  background-color: var(--app-surface) !important;
+  border: 1px solid var(--mat-sys-on-surface) !important;
+  box-shadow: 6px 6px 0px var(--mat-sys-on-surface) !important;
+  margin-top: 6px;
+}
+
+.mat-datepicker-content .mat-calendar {
+  background-color: var(--app-surface) !important;
+}
+
+.mat-calendar-controls {
+  gap: 6px;
+}
+
+.mat-calendar-controls .mat-mdc-button-base {
+  box-shadow: 2px 2px 0px var(--mat-sys-on-surface) !important;
+}
+
+.mat-calendar-controls .mat-mdc-icon-button {
+  width: 32px !important;
+  height: 32px !important;
+}
+
+.mat-calendar-body-cell-content,
+.mat-calendar-body-cell::before,
+.mat-calendar-body-cell::after {
+  border-radius: 0 !important;
+}
+
+.mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected) {
+  background-color: color-mix(in srgb, var(--mat-sys-tertiary) 18%, var(--app-surface)) !important;
+}
+
+.mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border: 1px solid var(--mat-sys-on-surface) !important;
+}
+
+.mat-calendar-body-selected {
+  background-color: var(--mat-sys-tertiary) !important;
+  color: var(--mat-sys-on-tertiary) !important;
+  border: 1px solid var(--mat-sys-on-surface) !important;
+  font-weight: 600 !important;
+}
+
+.mat-mdc-card {
+  border-radius: 0 !important;
+  background-color: var(--app-surface) !important;
+  border: 1px solid var(--mat-sys-on-surface) !important;
+  box-shadow: 4px 4px 0px var(--mat-sys-on-surface) !important;
+  overflow: visible !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+
+  --mdc-elevated-card-container-shape: 0px;
+  --mdc-outlined-card-container-shape: 0px;
+  --mdc-elevated-card-container-color: var(--app-surface);
+  --mdc-outlined-card-container-color: var(--app-surface);
+}
+
+.mat-mdc-card:hover:not(.completed) {
+  border-color: var(--mat-sys-tertiary) !important;
+  box-shadow: 4px 4px 0px var(--mat-sys-tertiary) !important;
+}
+
+.mat-mdc-card-header {
+  padding: 16px 16px 4px !important;
+}
+
+.mat-mdc-card-subtitle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: fit-content;
+  margin-bottom: 8px !important;
+  padding: 6px 8px 4px 8px !important;
+  line-height: 1 !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  color: var(--mat-sys-on-surface) !important;
+  background-color: color-mix(in srgb, var(--mat-sys-tertiary) 15%, var(--app-surface));
+  border: 1px solid var(--mat-sys-on-surface);
+}
+
+.mat-mdc-card-title {
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+  color: var(--mat-sys-on-surface) !important;
+}
+
+.mat-mdc-card-actions {
+  padding: 4px 16px 14px !important;
 }

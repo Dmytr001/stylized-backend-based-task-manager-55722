@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "backend-based-task-manager-55722": {
+    "stylized-backend-based-task-manager-55722": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -25,6 +25,7 @@
               }
             ],
             "styles": [
+              "src/custom-theme.scss",
               "src/styles.css"
             ]
           },
@@ -56,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "backend-based-task-manager-55722:build:production"
+              "buildTarget": "stylized-backend-based-task-manager-55722:build:production"
             },
             "development": {
-              "buildTarget": "backend-based-task-manager-55722:build:development"
+              "buildTarget": "stylized-backend-based-task-manager-55722:build:development"
             }
           },
           "defaultConfiguration": "development"

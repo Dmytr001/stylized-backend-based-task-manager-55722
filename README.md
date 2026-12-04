@@ -1,4 +1,4 @@
-# LabL
+# Lab M
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
 
@@ -20,7 +20,7 @@ Angular CLI includes powerful code scaffolding tools. To generate a new componen
 ng generate component component-name
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+For a complete list of avaiLab Me schematics (such as `components`, `directives`, or `pipes`), run:
 
 ```bash
 ng generate --help

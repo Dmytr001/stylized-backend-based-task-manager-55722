@@ -1,3 +1,32 @@
 {
-  "todos": []
+  "todos": [
+    {
+      "title": "test1",
+      "deadline": "2026-12-04",
+      "completed": true,
+      "archived": true,
+      "id": "B-5etjKU4uA"
+    },
+    {
+      "title": "test2",
+      "deadline": "2026-12-02",
+      "completed": true,
+      "archived": true,
+      "id": "t_BlXWZ__M4"
+    },
+    {
+      "title": "test2",
+      "completed": false,
+      "archived": false,
+      "id": "r69MvndqqOo"
+    },
+    {
+      "title": "test3",
+      "deadline": "2027-01-08",
+      "completed": true,
+      "archived": false,
+      "id": "rF5J7F_Zymc"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

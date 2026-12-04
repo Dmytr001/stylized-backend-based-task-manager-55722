@@ -18,6 +18,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, backend-based-task-manager-55722');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, stylized-backend-based-task-manager-55722');
   });
 });

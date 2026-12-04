@@ -52,3 +52,15 @@ h2 {
 .actions button:hover {
   background-color: #e5e7eb;
 }
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 6px;
+}

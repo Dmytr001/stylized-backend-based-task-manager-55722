@@ -5,33 +5,24 @@
   min-height: 100vh;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: #2e3883;
-  color: #ffffff;
-  padding: 24px 20px;
+mat-toolbar {
+  background-color: var(--app-surface);
+  color: var(--mat-sys-on-surface);
+  border-bottom: 1px solid var(--mat-sys-on-surface);
+  padding: 16px 20px;
+  height: auto;
+  min-height: 72px;
 }
 
-header h1 {
+mat-toolbar h1 {
   margin: 0;
   font-size: 1.75rem;
   font-weight: 700;
+  color: var(--mat-sys-on-surface);
 }
 
-header nav {
-  display: flex;
-  gap: 16px;
-}
-
-header nav a {
-  color: #ffffff;
-  text-decoration: none;
-}
-
-header nav a.active {
-  text-decoration: underline;
+.spacer {
+  flex: 1 1 auto;
 }
 
 .router-outlet {
@@ -40,8 +31,9 @@ header nav a.active {
 }
 
 footer {
-  background-color: #008248;
-  color: #ffffff;
-  padding: 10px 20px;
+  background-color: var(--app-surface);
+  color: var(--mat-sys-on-surface);
+  border-top: 1px solid var(--mat-sys-on-surface);
+  padding: 12px 20px;
   font-size: 0.9rem;
 }
